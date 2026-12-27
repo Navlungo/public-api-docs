@@ -550,7 +550,7 @@ Starts the shipment process for the specified store and order through the select
 | --------------------------------------------- | --------------------------------------------------------------- | ---------------- |
 | **quoteReference** <br>_required_             | The unique id of the quote                                      | Guid             |
 | **searchId** <br>_required_                   | The unique id of the quote search operation                     | Guid             |
-| **selectedAdditionalServices** <br>_required_ | List of selected additional service codes. Valid values: "ddp". | < string > array |
+| **selectedAdditionalServices** <br>_required_ | List of selected additional service codes. Valid values: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`. Services with `isRequired: true` in the quote are required. | < string > array |
 
 <a name="shipOrderResponse"></a>
 
@@ -561,7 +561,7 @@ Starts the shipment process for the specified store and order through the select
 | **shipmentId** <br>_required_        | Unique identifier of the shipment                                                                           | Guid         |
 | **shipmentReference** <br>_required_ | Shipment number                                                                                             | string       |
 | **trackingUrl** <br>_required_       | Shipment tracking link                                                                                      | string       |
-| **cargoLabels** <br>_required_       | List of barcode numbers required for cargo acceptance at the warehouse. One number is returned per package. | List<string> |
+| **cargoLabels** <br>_required_       | List of barcode numbers required for cargo acceptance at the warehouse. One number is returned per package. Print a label with a Code128 barcode for each value and put it on the matching package. | List<string> |
 | **chargeableWeight** <br>_optional_  | Total chargeable weight (kg)                                                                                | decimal      |
 
 <a name="trackOrder"></a>

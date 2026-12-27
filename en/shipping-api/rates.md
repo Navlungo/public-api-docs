@@ -277,7 +277,7 @@ Example product for a shipment whose receiver is in an EU member state and whose
 
 | Name                          | Description                                                                                                             | Schema  |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
-| **code** <br>_required_       | Additional service code: `ddp`, `insurance`, `customs-tax-duty`, `atr`, `premium-tracking` (cannot be selected)         | string  |
+| **code** <br>_required_       | Additional service code: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`, `premium-tracking` (cannot be selected)         | string  |
 | **price** <br>_required_      | Additional service amount                                                                                               | decimal |
 | **currency** <br>_required_   | Additional service currency                                                                                             | string  |
 | **isRequired** <br>_required_ | If `true`, the service must be sent in `selectedServices` in the [createShipment](./shipment.md#createShipment) request | boolean |

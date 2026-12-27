@@ -277,7 +277,7 @@ Alıcısı AB üye ülkesinde ve toplamı 150 EUR veya altında olan (10 × 12,5
 
 | Ad                           | Açıklama                                                                                                             | Şema    |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------- |
-| **code** <br>_zorunlu_       | Ek hizmet kodu: `ddp`, `insurance`, `customs-tax-duty`, `atr`, `premium-tracking` (seçilemez)                        | string  |
+| **code** <br>_zorunlu_       | Ek hizmet kodu: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`, `premium-tracking` (seçilemez)                        | string  |
 | **price** <br>_zorunlu_      | Ek hizmet tutarı                                                                                                     | decimal |
 | **currency** <br>_zorunlu_   | Ek hizmet para birimi                                                                                                | string  |
 | **isRequired** <br>_zorunlu_ | `true` ise hizmet [createShipment](./shipment.md#createShipment) isteğinde `selectedServices` içinde gönderilmelidir | boolean |

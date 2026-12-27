@@ -551,7 +551,7 @@ Belirtilen mağaza ve sipariş için seçilen teklif üzerinden sevkiyat işleml
 | -------------------------------------------- | ----------------------------------------------------------- | ---------------- |
 | **quoteReference** <br>_zorunlu_             | Teklifin tekil id'si                                        | Guid             |
 | **searchId** <br>_zorunlu_                   | Teklif arama işleminin tekil id'si                          | Guid             |
-| **selectedAdditionalServices** <br>_zorunlu_ | Seçilen ek hizmet kodları listesi. Geçerli değerler: "ddp". | < string > array |
+| **selectedAdditionalServices** <br>_zorunlu_ | Seçilen ek hizmet kodları listesi. Geçerli değerler: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`. Teklifte `isRequired: true` olan hizmetler zorunludur. | < string > array |
 
 <a name="shipOrderResponse"></a>
 
@@ -562,7 +562,7 @@ Belirtilen mağaza ve sipariş için seçilen teklif üzerinden sevkiyat işleml
 | **shipmentId** <br>_zorunlu_         | Sevkiyatın tekil tanımlayıcısı                                                              | Guid         |
 | **shipmentReference** <br>_zorunlu_  | Gönderi numarası                                                                            | string       |
 | **trackingUrl** <br>_zorunlu_        | Gönderi takip bağlantısı                                                                    | string       |
-| **cargoLabels** <br>_zorunlu_        | Depo'da kargo kabul için gerekli olan barkod numara listesi. Paket başına bir numara döner. | List<string> |
+| **cargoLabels** <br>_zorunlu_        | Depo'da kargo kabul için gerekli olan barkod numara listesi. Paket başına bir numara döner. Her değer için Code128 barkodlu bir etiket basılıp ilgili pakete yapıştırılmalıdır. | List<string> |
 | **chargeableWeight** <br>_opsiyonel_ | Toplam faturalandırılabilir ağırlık (kg)                                                    | decimal      |
 
 <a name="trackOrder"></a>

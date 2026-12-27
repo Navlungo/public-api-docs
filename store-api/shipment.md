@@ -33,6 +33,7 @@ _Schemes_ : HTTPS
 [uploadDocument](#uploadDocument)<br>
 [getEtgbDownloadUrl](#getEtgbDownloadUrl)<br>
 [voidShipment](#voidShipment)<br>
+[createReturnLabel](#createReturnLabel)<br>
 
 <a name="paths"></a>
 
@@ -47,6 +48,8 @@ _Schemes_ : HTTPS
 #### Açıklama
 
 Belirtilen gönderi referansı için etiket oluşturur. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
+
+Kullanıcı hesabında early tracking izni yoksa `shipperdoesnothaveearlytrackingpermission.error` döner. Gönderinin taşıyıcı takip numarası zaten varsa `record.already.exists` döner; bu durumda tekrar denenmemeli, numara [getTracking](#getTracking) ile okunmalıdır.
 
 #### Rate Limit
 
@@ -87,6 +90,8 @@ Belirtilen gönderi referansı için etiket oluşturur. Bu işlem için kullanı
 #### Açıklama
 
 Belirtilen gönderi referansı için oluşturulmuş etiketi getirir. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
+
+Kullanıcı hesabında etiket indirme izni yoksa `userdoesnothavepermissiontodownloadlabel.error` döner. İzin tanımlandıktan sonra yeni token alınmalıdır.
 
 #### Rate Limit
 
@@ -338,7 +343,7 @@ Belirtilen gönderi için ETGB dökümanı indirme linkini getirir. Bu işlem i�
 
 Belirtilen gönderi için dökümanları yükler. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
 
-API, dökümanları yüklemek için bir AWS S3 presigned URL'i döner. Bu URL 10 dakika boyunca geçerlidir. Bu süre zarfında client'ın dosyayı belirtilen URL'e yüklemesi gerekmektedir. Endpoint yanıtı başarılı olduğunda, sistem dosyanın yüklendiğini varsayar. Bu nedenle, dosyanın hemen yüklenmesi için bu endpoint kullanılmalıdır.
+API, dökümanları yüklemek için bir AWS S3 presigned URL'i döner. Bu URL 5 dakika boyunca geçerlidir. Bu süre zarfında client'ın dosyayı belirtilen URL'e yüklemesi gerekmektedir. Endpoint yanıtı başarılı olduğunda, sistem dosyanın yüklendiğini varsayar. Bu nedenle, dosyanın hemen yüklenmesi için bu endpoint kullanılmalıdır.
 
 #### Rate Limit
 
@@ -456,6 +461,50 @@ Belirtilen gönderiyi iptal eder. Sadece henüz depoya ulaşmamış gönderiler 
 | **401**   | Yetkilendirme hatası. Access token geçersiz veya süresi dolmuş                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [Error](#error) |
 | **429**   | Rate limit aşıldı                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [Error](#error) |
 | **500**   | İstek sırasında beklenmedik bir hata oluştu                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Error](#error) |
+
+---
+
+<a name="createReturnLabel"></a>
+
+### POST api/shipments/v1/{shipmentId}/return-label
+
+**Operasyon: createReturnLabel**
+
+#### Açıklama
+
+Belirtilen gönderi için iade etiketi oluşturur. Taşıyıcısı THY/Widect olan ve alıcı ülkesi Almanya, Hollanda, Belçika veya Avusturya olan gönderilerde kullanılabilir. Kullanıcı hesabında iade etiketi izni bulunmalıdır. İade etiketi daha önce oluşturulmuşsa mevcut etiket döner.
+
+#### Rate Limit
+
+- Her IP ve User-Agent kombinasyonu için 10 saniyede en fazla 3 istek yapılabilir
+
+#### Parametreler
+
+| Tip | İsim | Açıklama | Şema |
+| --- | --- | --- | --- |
+| **Path** | **shipmentId** <br>_zorunlu_ | Gönderinin tekil id'si | Guid |
+| **Body** | **includeInParcel** <br>_opsiyonel_ | İade etiketinin pakete konulup konulmayacağı. İstek gövdesi gönderilmezse yeni etiket pakete konulur | boolean |
+
+#### Yanıtlar
+
+| HTTP Kodu | Açıklama | Şema |
+| --- | --- | --- |
+| **200** | Başarılı | [ReturnLabelResponse](#returnLabelResponse) |
+| **400** | `userdoesnothavepermissiontocreatereturnlabel.error` - Hesapta iade etiketi izni yok<br> `shipmentnotfound.error` - Gönderi bulunamadı<br> `invalidcarrierforreturnlabel.error` - Taşıyıcı desteklenmiyor<br> `invaliddestinationcountryforreturnlabel.error` - Alıcı ülkesi desteklenmiyor<br> `returnlabelcreationfailed.error` - Etiket oluşturulamadı | [Error](#error) |
+| **401** | Yetkilendirme hatası. Access token geçersiz veya süresi dolmuş | [Error](#error) |
+| **429** | Rate limit aşıldı | [Error](#error) |
+
+#### Response Model
+
+<a name="returnLabelResponse"></a>
+
+##### ReturnLabelResponse
+
+| Ad | Açıklama | Şema |
+| --- | --- | --- |
+| **base64Label** <br>_zorunlu_ | Base64 formatında iade etiketi | string |
+| **fileName** <br>_zorunlu_ | Dosya adı | string |
+| **trackingNumber** <br>_zorunlu_ | İade takip numarası | string |
 
 ---
 

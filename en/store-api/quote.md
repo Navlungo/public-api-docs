@@ -196,7 +196,7 @@ Example product for an order whose receiver is in an EU member state and whose t
 
 | Name                           | Description                                                 | Schema  |
 | ------------------------------ | ----------------------------------------------------------- | ------- |
-| **serviceCode** <br>_required_ | Additional service code. Valid values: "ddp"                | string  |
+| **serviceCode** <br>_required_ | Additional service code. Valid values: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`                | string  |
 | **priceAmount** <br>_required_ | Additional service amount                                   | decimal |
 | **currency** <br>_required_    | Additional service currency                                 | string  |
 | **isRequired** <br>_required_  | Value indicating whether the additional service is required | boolean |

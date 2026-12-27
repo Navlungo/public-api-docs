@@ -104,7 +104,7 @@ _Scope_ : shipping_shipments_write
 | **reference** <br>_zorunlu_          | Gönderi referansı ([createRates](./rates.md#createRates) yanıtı)                                                                               | long             |
 | **searchId** <br>_zorunlu_           | Teklif aramasının kimliği ([createRates](./rates.md#createRates) yanıtı)                                                                       | string (Guid)    |
 | **rateId** <br>_zorunlu_             | Seçilen teklifin kimliği                                                                                                                       | string (Guid)    |
-| **selectedServices** <br>_opsiyonel_ | Seçilen ek hizmet kodları: `ddp`, `insurance`, `customs-tax-duty`, `atr`; tekrar edemez. Teklifte `isRequired: true` olan hizmetler zorunludur | < string > array |
+| **selectedServices** <br>_opsiyonel_ | Seçilen ek hizmet kodları: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`; tekrar edemez. Teklifte `isRequired: true` olan hizmetler zorunludur | < string > array |
 
 #### Response Model
 
@@ -118,7 +118,7 @@ _Scope_ : shipping_shipments_write
 | **reference** <br>_zorunlu_        | Gönderi referansı                                                        | long             |
 | **trackingNumber** <br>_zorunlu_   | Navlungo takip numarası (`NVL` + 12 haneye sıfırla doldurulmuş referans) | string           |
 | **trackingUrl** <br>_zorunlu_      | Navlungo takip sayfası adresi                                            | string           |
-| **packageLabels** <br>_zorunlu_    | Paket etiket numaraları                                                  | < string > array |
+| **packageLabels** <br>_zorunlu_    | Paket etiket numaraları; depo kabul barkodu olarak kullanılır. Her değer için Code128 barkodlu bir etiket basılıp ilgili pakete yapıştırılmalıdır.                                                  | < string > array |
 | **totalPrice** <br>_zorunlu_       | Seçilen teklif ve ek hizmetlerin toplam tutarı                           | decimal          |
 | **currency** <br>_zorunlu_         | Para birimi                                                              | string           |
 | **chargeableWeight** <br>_zorunlu_ | Faturalanabilir ağırlık (kg)                                             | decimal          |
@@ -513,7 +513,7 @@ _Scope_ : shipping_shipments_write
 
 #### Açıklama
 
-Depoya ulaşmamış gönderiyi iptal eder; teklif seçilmemiş gönderi de iptal edilebilir. İstek gövdesi yoktur. İptal, taşıyıcıda açılmış etiketi geri almaz. İptal sonrası gönderi detayında `status: "cancelled"` görünür; [createShipment](#createShipment) ve [createLabel](#createLabel) bu referansı reddeder.
+Depoya ulaşmamış gönderiyi iptal eder; teklif seçilmemiş gönderi de iptal edilebilir. İstek gövdesi yoktur. İptalden sonra, daha önce alınmış taşıyıcı etiketi kullanılmamalıdır; taşıyıcıdaki kaydın iptali her taşıyıcı için garanti değildir. İptal sonrası gönderi detayında `status: "cancelled"` görünür; [createShipment](#createShipment) ve [createLabel](#createLabel) bu referansı reddeder.
 
 #### Rate Limit
 
