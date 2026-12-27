@@ -1033,7 +1033,7 @@
             "pickups"
           ]
         },
-        "description": "Scope: shipping_pickups_write (add it to the scope variable). Opens a pickup request for a shipment whose rate has been selected; the time window is fixed at 10:00-15:00. Sunday, past dates and the same day at 09:00 TRT or later are rejected. The reference in the response is written to the pickupReference variable.",
+        "description": "Scope: shipping_pickups_write (add it to the scope variable). Opens a pickup request for a shipment whose rate has been selected; the time window is fixed at 10:00-15:00. Sunday, public holidays, past dates and the same day at 09:00 TRT or later are rejected. The reference in the response is written to the pickupReference variable.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"shipmentReferences\": [\n    {{reference}}\n  ],\n  \"pickupDate\": \"10.11.2026 00:00\",\n  \"address\": {\n    \"countryCode\": \"TR\",\n    \"city\": \"Ankara\",\n    \"town\": \"Cankaya\",\n    \"postalCode\": \"06690\",\n    \"addressLine\": \"Ataturk Bulvari No 1\"\n  },\n  \"contact\": {\n    \"name\": \"Ayse Yilmaz\",\n    \"email\": \"ayse@example.com\",\n    \"phone\": {\n      \"code\": \"+90\",\n      \"number\": \"5551112233\"\n    }\n  },\n  \"note\": \"Zili calin\"\n}",
