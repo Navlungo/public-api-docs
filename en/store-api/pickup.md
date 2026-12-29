@@ -132,7 +132,7 @@ Opens a single pickup request for one or more shipments. The request is created 
 | Name                           | Description | Schema |
 | ------------------------------ | ----------- | ------ |
 | **shipmentIds** <br>_required_ | Unique ids of the shipments to be picked up (the `shipmentId` in the [shipStoreOrder](./store.md#shipStoreOrder) response). At least 1, at most 50; an empty Guid is not accepted | Guid[] |
-| **pickupDate** <br>_required_  | Pickup day, `dd.MM.yyyy HH:mm` (e.g. `10.11.2026 00:00`; the time part is ignored, ISO 8601 `2026-11-10T00:00:00` is also accepted); the time window is fixed at 10:00-15:00 | string (DateTime) |
+| **pickupDate** <br>_required_  | Pickup day, `dd.MM.yyyy HH:mm` (e.g. `10.11.2026 00:00`; the time part is ignored, ISO 8601 `2026-11-10T00:00:00` is also accepted). Do not send a time zone offset: a value with an offset is converted to UTC first, so `2026-11-10T00:00:00+03:00` is treated as 9 November; the time window is fixed at 10:00-15:00 | string (DateTime) |
 | **address** <br>_required_     | Pickup address | [PickupAddress](#pickupAddress) |
 | **contact** <br>_required_     | Person to contact at the address | [PickupContactRequest](#pickupContactRequest) |
 | **note** <br>_optional_        | Note for the courier. At most 500 characters | string |

@@ -1033,7 +1033,7 @@
             "pickups"
           ]
         },
-        "description": "Scope: shipping_pickups_write (scope degiskenine ekleyin). Teklifi secilmis gonderi icin toplama talebi acar; saat araligi sabit 10:00-15:00. Pazar, resmi tatil, gecmis tarih ve ayni gun icin 09:00 TRT sonrasi reddedilir. Yanittaki reference pickupReference degiskenine yazilir.",
+        "description": "Scope: shipping_pickups_write (scope degiskenine ekleyin). Teklifi secilmis gonderi icin toplama talebi acar; saat araligi sabit 10:00-15:00. Pazar, resmi tatil, gecmis tarih ve ayni gun icin 09:00 TRT ve sonrasi reddedilir. Yanittaki reference pickupReference degiskenine yazilir.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"shipmentReferences\": [\n    {{reference}}\n  ],\n  \"pickupDate\": \"10.11.2026 00:00\",\n  \"address\": {\n    \"countryCode\": \"TR\",\n    \"city\": \"Ankara\",\n    \"town\": \"Cankaya\",\n    \"postalCode\": \"06690\",\n    \"addressLine\": \"Ataturk Bulvari No 1\"\n  },\n  \"contact\": {\n    \"name\": \"Ayse Yilmaz\",\n    \"email\": \"ayse@example.com\",\n    \"phone\": {\n      \"code\": \"+90\",\n      \"number\": \"5551112233\"\n    }\n  },\n  \"note\": \"Zili calin\"\n}",
@@ -1115,7 +1115,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"shipmentReferences\": [\n    458213\n  ],\n  \"pickupDate\": \"10.11.2026 00:00\",\n  \"address\": {\n    \"countryCode\": \"TR\",\n    \"city\": \"Ankara\",\n    \"town\": \"Cankaya\",\n    \"postalCode\": \"06690\",\n    \"addressLine\": \"Ataturk Bulvari No 1\"\n  },\n  \"contact\": {\n    \"name\": \"Ayse Yilmaz\",\n    \"email\": \"ayse@example.com\",\n    \"phone\": {\n      \"code\": \"+90\",\n      \"number\": \"5551112233\"\n    }\n  },\n  \"note\": \"Zili calin\"\n}",
+              "raw": "{\n  \"shipmentReferences\": [\n    458213\n  ],\n  \"pickupDate\": \"08.11.2026 00:00\",\n  \"address\": {\n    \"countryCode\": \"TR\",\n    \"city\": \"Ankara\",\n    \"town\": \"Cankaya\",\n    \"postalCode\": \"06690\",\n    \"addressLine\": \"Ataturk Bulvari No 1\"\n  },\n  \"contact\": {\n    \"name\": \"Ayse Yilmaz\",\n    \"email\": \"ayse@example.com\",\n    \"phone\": {\n      \"code\": \"+90\",\n      \"number\": \"5551112233\"\n    }\n  },\n  \"note\": \"Zili calin\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1133,7 +1133,7 @@
             }
           ],
           "cookie": [],
-          "body": "{\n  \"code\": \"pickupdatenotallowed.error\",\n  \"message\": \"Pickup is not allowed on Sundays.\",\n  \"data\": []\n}"
+          "body": "{\n  \"code\": \"pickupdatenotallowed.error\",\n  \"message\": \"Pazar günü için toplama talebi oluşturulamaz.\",\n  \"data\": []\n}"
         }
       ]
     },
