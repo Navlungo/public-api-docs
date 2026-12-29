@@ -10,7 +10,7 @@ Store API ve Shipping API için en sık gelen sorular. Alanların tam listesi i�
 - **Gümrük ve vergi:** [14](#s14) · [15](#s15) · [16](#s16) · [17](#s17) · [18](#s18)
 - **Gönderi verisi:** [19](#s19) · [20](#s20) · [21](#s21) · [22](#s22)
 - **Etiket ve takip:** [23](#s23) · [24](#s24) · [25](#s25) · [26](#s26)
-- **Gönderi sonrası:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31) · [32](#s32)
+- **Gönderi sonrası:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31)
 
 ## Başlangıç
 
@@ -205,7 +205,7 @@ Kayıt yalnızca sonraki gönderileri etkiler; tanımladıktan sonra yeni teklif
 ### 17. Hangi GTİP / HS kodunu göndermeliyim?
 
 - **ABD:** 10 haneli ABD HTS kodu. Kod, ABD tarife listesinde birebir bulunmalıdır. [hts.usitc.gov](https://hts.usitc.gov/) veya [Navlungo hesaplama sayfası](https://navlungo.com/amerika-gumruk-vergisi-hesaplama) üzerinden arayabilirsiniz.
-- **Diğer ülkeler:** 12 haneli Türkiye GTİP kodu.
+- **Diğer ülkeler:** Türkiye tarife listesinde birebir bulunan, en az 6 haneli bir kod. 6 ve 8 haneli HS kodları ile 12 haneli GTİP kabul edilir.
 - **Evrak:** ABD için `4819.60.00.00`, diğer ülkeler için `481960`.
 
 Ürün kodlarını noktalı veya noktasız gönderebilirsiniz.
@@ -367,18 +367,7 @@ e-Arşiv için 16 karakterlik fatura numarası ve tarih gerekir. Belgeleri paket
 - **Proforma:** Hayır. Proforma, gönderdiğiniz ürün bilgilerinden hazırlanır.
 
 <a name="s31"></a>
-### 31. API'den iade etiketi oluşturabilir miyim?
-
-Store API'de, aşağıdaki koşulların hepsi sağlanıyorsa evet: [`POST api/shipments/v1/{shipmentId}/return-label`](./store-api/shipment.md#createReturnLabel)
-
-- Gönderi Almanya, Hollanda, Belçika veya Avusturya'ya gitmiş olmalı.
-- Taşıyıcı THY/Widect olmalı.
-- Hesapta iade etiketi izni olmalı.
-
-Shipping API'de iade endpoint'i yoktur. Diğer durumlarda gönderi numarasıyla bizimle iletişime geçin.
-
-<a name="s32"></a>
-### 32. İstek sınırları nedir?
+### 31. İstek sınırları nedir?
 
 Sınır aşılınca `429` ve `too.many.requests` döner.
 
@@ -389,7 +378,6 @@ Sınır aşılınca `429` ve `too.many.requests` döner.
 | Gönderi detayı | 20 | 20 / 10 sn |
 | Takip | 20 | 20 / 10 sn |
 | Etiket | 3 | 3 / 10 sn |
-| İade etiketi | | 3 / 10 sn |
 | Belge | 5 | 1 / 2 sn |
 | ETGB | 5 | 5 / 10 sn |
 | İptal | 5 | 2 / 1 sn |

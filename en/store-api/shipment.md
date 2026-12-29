@@ -33,7 +33,6 @@ _Schemes_ : HTTPS
 [uploadDocument](#uploadDocument)<br>
 [getEtgbDownloadUrl](#getEtgbDownloadUrl)<br>
 [voidShipment](#voidShipment)<br>
-[createReturnLabel](#createReturnLabel)<br>
 
 <a name="paths"></a>
 
@@ -461,50 +460,6 @@ Voids the specified shipment. Only shipments that have not yet arrived at the wa
 | **401**   | Authorization error. The access token is invalid or has expired                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Error](#error) |
 | **429**   | Rate limit exceeded                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Error](#error) |
 | **500**   | An unexpected error occurred during the request                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Error](#error) |
-
----
-
-<a name="createReturnLabel"></a>
-
-### POST api/shipments/v1/{shipmentId}/return-label
-
-**Operation: createReturnLabel**
-
-#### Description
-
-Creates a return label for the specified shipment. It is available for shipments carried by THY/Widect to Germany, the Netherlands, Belgium or Austria. The user account must have the return label permission. If a return label has already been created, the existing label is returned.
-
-#### Rate Limit
-
-- At most 3 requests per 10 seconds for each IP and User-Agent combination
-
-#### Parameters
-
-| Type | Name | Description | Schema |
-| --- | --- | --- | --- |
-| **Path** | **shipmentId** <br>_required_ | Unique id of the shipment | Guid |
-| **Body** | **includeInParcel** <br>_optional_ | Whether the return label is put in the parcel. If no request body is sent, a new label is put in the parcel | boolean |
-
-#### Responses
-
-| HTTP Code | Description | Schema |
-| --- | --- | --- |
-| **200** | Successful | [ReturnLabelResponse](#returnLabelResponse) |
-| **400** | `userdoesnothavepermissiontocreatereturnlabel.error` - The account does not have the return label permission<br> `shipmentnotfound.error` - Shipment not found<br> `invalidcarrierforreturnlabel.error` - The carrier is not supported<br> `invaliddestinationcountryforreturnlabel.error` - The destination country is not supported<br> `returnlabelcreationfailed.error` - The label could not be created | [Error](#error) |
-| **401** | Authorization error. The access token is invalid or has expired | [Error](#error) |
-| **429** | Rate limit exceeded | [Error](#error) |
-
-#### Response Model
-
-<a name="returnLabelResponse"></a>
-
-##### ReturnLabelResponse
-
-| Name | Description | Schema |
-| --- | --- | --- |
-| **base64Label** <br>_required_ | Return label in Base64 format | string |
-| **fileName** <br>_required_ | File name | string |
-| **trackingNumber** <br>_required_ | Return tracking number | string |
 
 ---
 

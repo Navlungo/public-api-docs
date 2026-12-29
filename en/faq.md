@@ -10,7 +10,7 @@ The most common questions about the Store API and the Shipping API. For the full
 - **Customs and taxes:** [14](#s14) · [15](#s15) · [16](#s16) · [17](#s17) · [18](#s18)
 - **Shipment data:** [19](#s19) · [20](#s20) · [21](#s21) · [22](#s22)
 - **Labels and tracking:** [23](#s23) · [24](#s24) · [25](#s25) · [26](#s26)
-- **After the shipment is created:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31) · [32](#s32)
+- **After the shipment is created:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31)
 
 ## Getting started
 
@@ -205,7 +205,7 @@ The number only affects later shipments; get a new quote after saving it.
 ### 17. Which HS code should I send?
 
 - **US:** A 10-digit US HTS code. It must match a code in the US tariff list exactly. You can search on [hts.usitc.gov](https://hts.usitc.gov/) or on the [Navlungo calculator page](https://navlungo.com/amerika-gumruk-vergisi-hesaplama).
-- **Other countries:** A 12-digit Turkish GTIP code.
+- **Other countries:** A code of at least 6 digits that matches an entry in the Turkish tariff list exactly. 6- and 8-digit HS codes and 12-digit GTIP codes are accepted.
 - **Documents:** `4819.60.00.00` for the US, `481960` for other countries.
 
 You can send product codes with or without dots.
@@ -367,18 +367,7 @@ An e-Archive invoice needs a 16-character invoice number and a date. You can als
 - **Proforma:** No. The proforma is prepared from the product details you send.
 
 <a name="s31"></a>
-### 31. Can I create a return label through the API?
-
-In the Store API, yes, if all of the conditions below are met: [`POST api/shipments/v1/{shipmentId}/return-label`](./store-api/shipment.md#createReturnLabel)
-
-- The shipment went to Germany, the Netherlands, Belgium or Austria.
-- The carrier is THY/Widect.
-- The account has the return label permission.
-
-The Shipping API has no return endpoint. In other cases, contact us with the shipment number.
-
-<a name="s32"></a>
-### 32. What are the rate limits?
+### 31. What are the rate limits?
 
 When a limit is exceeded, `429` and `too.many.requests` are returned.
 
@@ -389,7 +378,6 @@ When a limit is exceeded, `429` and `too.many.requests` are returned.
 | Shipment details | 20 | 20 / 10 s |
 | Tracking | 20 | 20 / 10 s |
 | Label | 3 | 3 / 10 s |
-| Return label | | 3 / 10 s |
 | Documents | 5 | 1 / 2 s |
 | ETGB | 5 | 5 / 10 s |
 | Void | 5 | 2 / 1 s |
