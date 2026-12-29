@@ -48,6 +48,8 @@ _Schemes_ : HTTPS
 
 Creates a label for the specified shipment reference. The user must be authorized for this operation.
 
+If the user account does not have the early tracking permission, `shipperdoesnothaveearlytrackingpermission.error` is returned. If the shipment already has a carrier tracking number, `record.already.exists` is returned; do not retry, read the number with [getTracking](#getTracking).
+
 #### Rate Limit
 
 - At most 3 requests per 10 seconds for each IP and User-Agent combination
@@ -87,6 +89,8 @@ Creates a label for the specified shipment reference. The user must be authorize
 #### Description
 
 Retrieves the label created for the specified shipment reference. The user must be authorized for this operation.
+
+If the user account does not have the label download permission, `userdoesnothavepermissiontodownloadlabel.error` is returned. Get a new token after the permission is granted.
 
 #### Rate Limit
 
@@ -338,7 +342,7 @@ Retrieves the download link of the ETGB (Electronic Commerce Customs Declaration
 
 Uploads documents for the specified shipment. The user must be authorized for this operation.
 
-The API returns an AWS S3 presigned URL for uploading the documents. This URL is valid for 10 minutes. The client must upload the file to the specified URL within this period. When the endpoint response is successful, the system assumes that the file has been uploaded. Therefore, this endpoint should be used when the file is to be uploaded immediately.
+The API returns an AWS S3 presigned URL for uploading the documents. This URL is valid for 5 minutes. The client must upload the file to the specified URL within this period. When the endpoint response is successful, the system assumes that the file has been uploaded. Therefore, this endpoint should be used when the file is to be uploaded immediately.
 
 #### Rate Limit
 

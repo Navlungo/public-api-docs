@@ -25,6 +25,10 @@ Which model suits you is decided together with the Navlungo integration team; th
 
 ## 2. Sections
 
+### FAQ
+
+[Frequently Asked Questions](./faq.md)</br>
+
 ### Store API
 
 [Overview and Authorization](./store-api/README.md)</br>

@@ -196,7 +196,7 @@ Alıcısı AB üye ülkesinde ve toplamı 150 EUR veya altında olan (`currencyC
 
 | Ad                            | Açıklama                                           | Şema    |
 | ----------------------------- | -------------------------------------------------- | ------- |
-| **serviceCode** <br>_zorunlu_ | Ek hizmet kodu. Geçerli değerler: "ddp"            | string  |
+| **serviceCode** <br>_zorunlu_ | Ek hizmet kodu. Geçerli değerler: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`            | string  |
 | **priceAmount** <br>_zorunlu_ | Ek hizmet tutarı                                   | decimal |
 | **currency** <br>_zorunlu_    | Ek hizmet para birimi                              | string  |
 | **isRequired** <br>_zorunlu_  | Ek hizmetin zorunlu olup olmadığını belirten değer | boolean |

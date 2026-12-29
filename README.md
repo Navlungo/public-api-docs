@@ -25,6 +25,10 @@ Hangi modelin size uygun olduğuna Navlungo entegrasyon ekibi ile birlikte karar
 
 ## 2. Bölümler
 
+### Sık Sorulan Sorular
+
+[Sık Sorulan Sorular](./faq.md)</br>
+
 ### Store API
 
 [Genel Bakış ve Yetkilendirme](./store-api/README.md)</br>

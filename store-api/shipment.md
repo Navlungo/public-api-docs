@@ -48,6 +48,8 @@ _Schemes_ : HTTPS
 
 Belirtilen gönderi referansı için etiket oluşturur. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
 
+Kullanıcı hesabında early tracking izni yoksa `shipperdoesnothaveearlytrackingpermission.error` döner. Gönderinin taşıyıcı takip numarası zaten varsa `record.already.exists` döner; bu durumda tekrar denenmemeli, numara [getTracking](#getTracking) ile okunmalıdır.
+
 #### Rate Limit
 
 - Her IP ve User-Agent kombinasyonu için 10 saniyede en fazla 3 istek yapılabilir
@@ -87,6 +89,8 @@ Belirtilen gönderi referansı için etiket oluşturur. Bu işlem için kullanı
 #### Açıklama
 
 Belirtilen gönderi referansı için oluşturulmuş etiketi getirir. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
+
+Kullanıcı hesabında etiket indirme izni yoksa `userdoesnothavepermissiontodownloadlabel.error` döner. İzin tanımlandıktan sonra yeni token alınmalıdır.
 
 #### Rate Limit
 
@@ -338,7 +342,7 @@ Belirtilen gönderi için ETGB dökümanı indirme linkini getirir. Bu işlem i�
 
 Belirtilen gönderi için dökümanları yükler. Bu işlem için kullanıcının yetkilendirilmiş olması gerekmektedir.
 
-API, dökümanları yüklemek için bir AWS S3 presigned URL'i döner. Bu URL 10 dakika boyunca geçerlidir. Bu süre zarfında client'ın dosyayı belirtilen URL'e yüklemesi gerekmektedir. Endpoint yanıtı başarılı olduğunda, sistem dosyanın yüklendiğini varsayar. Bu nedenle, dosyanın hemen yüklenmesi için bu endpoint kullanılmalıdır.
+API, dökümanları yüklemek için bir AWS S3 presigned URL'i döner. Bu URL 5 dakika boyunca geçerlidir. Bu süre zarfında client'ın dosyayı belirtilen URL'e yüklemesi gerekmektedir. Endpoint yanıtı başarılı olduğunda, sistem dosyanın yüklendiğini varsayar. Bu nedenle, dosyanın hemen yüklenmesi için bu endpoint kullanılmalıdır.
 
 #### Rate Limit
 

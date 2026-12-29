@@ -104,7 +104,7 @@ Selects the rate for the shipment opened with [createRates](./rates.md#createRat
 | **reference** <br>_required_        | Shipment reference ([createRates](./rates.md#createRates) response)                                                                                                     | long             |
 | **searchId** <br>_required_         | The id of the rate search ([createRates](./rates.md#createRates) response)                                                                                              | string (Guid)    |
 | **rateId** <br>_required_           | The id of the selected rate                                                                                                                                             | string (Guid)    |
-| **selectedServices** <br>_optional_ | Selected additional service codes: `ddp`, `insurance`, `customs-tax-duty`, `atr`; duplicates are not allowed. Services with `isRequired: true` in the rate are required | < string > array |
+| **selectedServices** <br>_optional_ | Selected additional service codes: `ddp`, `insurance`, `customs-tax-duty`, `customs-handling-fee`, `atr`; duplicates are not allowed. Services with `isRequired: true` in the rate are required | < string > array |
 
 #### Response Model
 
@@ -118,7 +118,7 @@ Selects the rate for the shipment opened with [createRates](./rates.md#createRat
 | **reference** <br>_required_        | Shipment reference                                                        | long             |
 | **trackingNumber** <br>_required_   | Navlungo tracking number (`NVL` + the reference zero-padded to 12 digits) | string           |
 | **trackingUrl** <br>_required_      | Navlungo tracking page address                                            | string           |
-| **packageLabels** <br>_required_    | Package label numbers                                                     | < string > array |
+| **packageLabels** <br>_required_    | Package label numbers, used as the warehouse acceptance barcode. Print a label with a Code128 barcode for each value and put it on the matching package.                                                     | < string > array |
 | **totalPrice** <br>_required_       | Total amount of the selected rate and additional services                 | decimal          |
 | **currency** <br>_required_         | Currency                                                                  | string           |
 | **chargeableWeight** <br>_required_ | Chargeable weight (kg)                                                    | decimal          |
@@ -513,7 +513,7 @@ _Scope_ : shipping_shipments_write
 
 #### Description
 
-Voids a shipment that has not arrived at the warehouse; a shipment with no rate selected can also be voided. There is no request body. Voiding does not revoke a label that has already been created at the carrier. After voiding, the shipment detail shows `status: "cancelled"`; [createShipment](#createShipment) and [createLabel](#createLabel) reject this reference.
+Voids a shipment that has not arrived at the warehouse; a shipment with no rate selected can also be voided. There is no request body. After voiding, a carrier label received earlier must not be used; cancellation of the record at the carrier is not guaranteed for every carrier. After voiding, the shipment detail shows `status: "cancelled"`; [createShipment](#createShipment) and [createLabel](#createLabel) reject this reference.
 
 #### Rate Limit
 
