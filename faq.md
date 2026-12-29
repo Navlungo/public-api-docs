@@ -254,14 +254,14 @@ Hayır, her sipariş için benzersiz bir değer kullanın. `1001` gibi kısa num
 Mağazanızı Navlungo'ya ayrıca bağladıysanız aynı siparişi hem API'den hem panelden göndermeyin; iki ayrı gönderi oluşur.
 
 <a name="s22"></a>
-### 22. Konşimentoda gönderici olarak kim görünür?
+### 22. Gönderici ve fatura adresini hangi alanlarda gönderirim?
 
 | | Gönderici adresi | Fatura adresi |
 |---|---|---|
 | Store API | `storeAddress` | `invoiceAddress` |
 | Shipping API | `senderShippingAddress` | `senderInvoiceAddress` |
 
-Navlungo faturası, fatura adresine göre kesilir. Konşimentoda görünen ad taşıyıcıya göre değişir: UPS ve FedEx gönderici adresini, DHL fatura adresini kullanır; THY/Widect'te gönderici olarak Navlungo görünür.
+Navlungo faturası, fatura adresine göre kesilir.
 
 ## Etiket ve takip
 
@@ -387,4 +387,4 @@ Sınır aşılınca `429` ve `too.many.requests` döner.
 
 ---
 
-Cevabı burada bulamadıysanız [destek@navlungo.com](mailto:destek@navlungo.com) adresine yazın. Ortamı (QA veya canlı), isteğin tarih ve saatini, `reference` veya `searchId` değerini ve aldığınız hata yanıtını ekleyin. `client_secret` veya token göndermeyin.
+Cevabı burada bulamadıysanız API ile ilgili sorularınız için [api-destek@navlungo.com](mailto:api-destek@navlungo.com), operasyon ve ticari konular için [destek@navlungo.com](mailto:destek@navlungo.com) adresine yazın. API sorularında ortamı (QA veya canlı), isteğin tarih ve saatini, `reference` veya `searchId` değerini ve aldığınız hata yanıtını ekleyin. `client_secret` veya token göndermeyin.

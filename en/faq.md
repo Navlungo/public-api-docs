@@ -254,14 +254,14 @@ No, use a unique value for every order. Instead of short numbers such as `1001`,
 If you have also connected your shop to Navlungo, do not send the same order from both the API and the panel; this creates two separate shipments.
 
 <a name="s22"></a>
-### 22. Who appears as the sender on the waybill?
+### 22. Which fields do I use for the sender and invoice addresses?
 
 | | Sender address | Invoice address |
 |---|---|---|
 | Store API | `storeAddress` | `invoiceAddress` |
 | Shipping API | `senderShippingAddress` | `senderInvoiceAddress` |
 
-The Navlungo invoice is issued to the invoice address. The name on the waybill depends on the carrier: UPS and FedEx use the sender address, DHL uses the invoice address, and THY/Widect shows Navlungo as the sender.
+The Navlungo invoice is issued to the invoice address.
 
 ## Labels and tracking
 
@@ -387,4 +387,4 @@ When a limit is exceeded, `429` and `too.many.requests` are returned.
 
 ---
 
-If your answer is not here, write to [destek@navlungo.com](mailto:destek@navlungo.com). Include the environment (QA or production), the date and time of the request, the `reference` or `searchId`, and the error response you received. Do not send your `client_secret` or token.
+If your answer is not here, write to [api-destek@navlungo.com](mailto:api-destek@navlungo.com) for API questions, or to [destek@navlungo.com](mailto:destek@navlungo.com) for operational and commercial topics. For API questions, include the environment (QA or production), the date and time of the request, the `reference` or `searchId`, and the error response you received. Do not send your `client_secret` or token.
