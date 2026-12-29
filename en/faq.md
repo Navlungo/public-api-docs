@@ -10,7 +10,7 @@ The most common questions about the Store API and the Shipping API. For the full
 - **Customs and taxes:** [14](#s14) · [15](#s15) · [16](#s16) · [17](#s17) · [18](#s18)
 - **Shipment data:** [19](#s19) · [20](#s20) · [21](#s21) · [22](#s22)
 - **Labels and tracking:** [23](#s23) · [24](#s24) · [25](#s25) · [26](#s26)
-- **After the shipment is created:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31)
+- **After the shipment is created:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31) · [32](#s32)
 
 ## Getting started
 
@@ -337,21 +337,37 @@ There are no webhooks; query the status at regular intervals.
 - **Changes:** There is no endpoint that changes details such as the address. If the package has not arrived at the warehouse, you can void the shipment and create it again, or contact us.
 
 <a name="s28"></a>
-### 28. How do I upload documents such as invoices?
+### 28. Can I request a courier pickup through the API?
+
+Yes. Creating a shipment does not call the courier automatically; a separate request is needed.
+
+| | Endpoint | Shipment field |
+|---|---|---|
+| [Shipping API](./shipping-api/pickup.md#createPickup) | `POST api/shipping/v1/pickups` | `shipmentReferences` |
+| [Store API](./store-api/pickup.md#createPickup) | `POST api/shipments/v1/pickups` | `shipmentIds` |
+
+- **Scope:** In the Shipping API, creating and cancelling need `shipping_pickups_write`, and listing needs `shipping_pickups_read`. The Store API needs no extra scope.
+- **Shipments:** One request can have at most 50 shipments. Their rates must be selected, and they must not be voided, already at the warehouse or part of another request.
+- **Day and time:** Pickups take place between 10:00 and 15:00. Sundays, [public holidays](./shipping-api/pickup.md#overview) and past dates cannot be selected. A same-day request must be made before 09:00 Turkey time.
+- **`pickupDate`:** Do not send a time zone offset. `2026-11-10T00:00:00+03:00` is treated as the day before (9 November); send `10.11.2026 00:00`.
+- **Address:** It must be in an area where pickup is available. Some cities have a minimum weight or shipment count.
+
+<a name="s29"></a>
+### 29. How do I upload documents such as invoices?
 
 1. Send the document request: `POST api/shipments/v1/{shipmentId}/documents` in the Store API, `POST api/shipping/v1/shipments/{reference}/documents` in the Shipping API.
 2. Upload the file to the returned address **within 5 minutes**. In the Shipping API, use `PUT` and send the `contentType` value from the response as the `Content-Type` header.
 
 An e-Archive invoice needs a 16-character invoice number and a date. You can also upload documents before the package arrives at the warehouse. Document types are in the [value lists](./shipping-api/README.md#valueLists).
 
-<a name="s29"></a>
-### 29. Can I download the ETGB or the proforma through the API?
+<a name="s30"></a>
+### 30. Can I download the ETGB or the proforma through the API?
 
 - **ETGB:** Yes, for delivered shipments, with the `etgb/download-url` endpoint. In the Shipping API the link is valid for 2 minutes. Sometimes only `etgbNumber` is returned.
 - **Proforma:** No. The proforma is prepared from the product details you send.
 
-<a name="s30"></a>
-### 30. Can I create a return label through the API?
+<a name="s31"></a>
+### 31. Can I create a return label through the API?
 
 In the Store API, yes, if all of the conditions below are met: [`POST api/shipments/v1/{shipmentId}/return-label`](./store-api/shipment.md#createReturnLabel)
 
@@ -361,8 +377,8 @@ In the Store API, yes, if all of the conditions below are met: [`POST api/shipme
 
 The Shipping API has no return endpoint. In other cases, contact us with the shipment number.
 
-<a name="s31"></a>
-### 31. What are the rate limits?
+<a name="s32"></a>
+### 32. What are the rate limits?
 
 When a limit is exceeded, `429` and `too.many.requests` are returned.
 
@@ -377,6 +393,9 @@ When a limit is exceeded, `429` and `too.many.requests` are returned.
 | Documents | 5 | 1 / 2 s |
 | ETGB | 5 | 5 / 10 s |
 | Void | 5 | 2 / 1 s |
+| Create pickup | 5 | 5 / 10 s |
+| Cancel pickup | 5 | 5 / 10 s |
+| List pickups | 20 | 5 / 10 s |
 
 ---
 

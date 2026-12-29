@@ -10,7 +10,7 @@ Store API ve Shipping API için en sık gelen sorular. Alanların tam listesi i�
 - **Gümrük ve vergi:** [14](#s14) · [15](#s15) · [16](#s16) · [17](#s17) · [18](#s18)
 - **Gönderi verisi:** [19](#s19) · [20](#s20) · [21](#s21) · [22](#s22)
 - **Etiket ve takip:** [23](#s23) · [24](#s24) · [25](#s25) · [26](#s26)
-- **Gönderi sonrası:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31)
+- **Gönderi sonrası:** [27](#s27) · [28](#s28) · [29](#s29) · [30](#s30) · [31](#s31) · [32](#s32)
 
 ## Başlangıç
 
@@ -337,21 +337,37 @@ Webhook yoktur; durumu belirli aralıklarla sorgulayın.
 - **Değişiklik:** Adres gibi bilgileri değiştiren bir endpoint yoktur. Paket depoya ulaşmadıysa iptal edip yeniden oluşturabilir veya bizimle iletişime geçebilirsiniz.
 
 <a name="s28"></a>
-### 28. Fatura gibi belgeleri nasıl yüklerim?
+### 28. API'den kurye çağırabilir miyim?
+
+Evet. Gönderi oluşturmak kuryeyi otomatik çağırmaz; ayrı bir istek gerekir.
+
+| | Endpoint | Gönderi alanı |
+|---|---|---|
+| [Shipping API](./shipping-api/pickup.md#createPickup) | `POST api/shipping/v1/pickups` | `shipmentReferences` |
+| [Store API](./store-api/pickup.md#createPickup) | `POST api/shipments/v1/pickups` | `shipmentIds` |
+
+- **Scope:** Shipping API'de oluşturma ve iptal için `shipping_pickups_write`, listeleme için `shipping_pickups_read` gerekir. Store API'de ek scope gerekmez.
+- **Gönderiler:** Bir talepte en fazla 50 gönderi olabilir. Teklifleri seçilmiş olmalı; iptal edilmiş, depoya ulaşmış veya başka bir talebe eklenmiş olmamalıdır.
+- **Gün ve saat:** Toplama 10:00–15:00 arasında yapılır. Pazar günü, [resmi tatil](./shipping-api/pickup.md#overview) ve geçmiş tarih seçilemez. Aynı gün için talep Türkiye saatiyle 09:00'dan önce açılmalıdır.
+- **`pickupDate`:** Saat dilimi farkı göndermeyin. `2026-11-10T00:00:00+03:00` bir gün önce (9 Kasım) olarak işlenir; `10.11.2026 00:00` gönderin.
+- **Adres:** Toplama hizmeti verilen bir bölgede olmalıdır. Bazı şehirlerde minimum ağırlık veya adet koşulu vardır.
+
+<a name="s29"></a>
+### 29. Fatura gibi belgeleri nasıl yüklerim?
 
 1. Belge isteğini gönderin: Store API `POST api/shipments/v1/{shipmentId}/documents`, Shipping API `POST api/shipping/v1/shipments/{reference}/documents`.
 2. Dönen adrese dosyayı **5 dakika içinde** yükleyin. Shipping API'de `PUT` kullanın ve yanıttaki `contentType` değerini `Content-Type` başlığı olarak gönderin.
 
 e-Arşiv için 16 karakterlik fatura numarası ve tarih gerekir. Belgeleri paket depoya ulaşmadan önce de yükleyebilirsiniz. Belge tipleri [değer listelerindedir](./shipping-api/README.md#valueLists).
 
-<a name="s29"></a>
-### 29. ETGB veya proformayı API'den indirebilir miyim?
+<a name="s30"></a>
+### 30. ETGB veya proformayı API'den indirebilir miyim?
 
 - **ETGB:** Evet, teslim edilmiş gönderilerde `etgb/download-url` endpoint'i ile. Shipping API'de bağlantı 2 dakika geçerlidir. Bazen yalnızca `etgbNumber` döner.
 - **Proforma:** Hayır. Proforma, gönderdiğiniz ürün bilgilerinden hazırlanır.
 
-<a name="s30"></a>
-### 30. API'den iade etiketi oluşturabilir miyim?
+<a name="s31"></a>
+### 31. API'den iade etiketi oluşturabilir miyim?
 
 Store API'de, aşağıdaki koşulların hepsi sağlanıyorsa evet: [`POST api/shipments/v1/{shipmentId}/return-label`](./store-api/shipment.md#createReturnLabel)
 
@@ -361,8 +377,8 @@ Store API'de, aşağıdaki koşulların hepsi sağlanıyorsa evet: [`POST api/sh
 
 Shipping API'de iade endpoint'i yoktur. Diğer durumlarda gönderi numarasıyla bizimle iletişime geçin.
 
-<a name="s31"></a>
-### 31. İstek sınırları nedir?
+<a name="s32"></a>
+### 32. İstek sınırları nedir?
 
 Sınır aşılınca `429` ve `too.many.requests` döner.
 
@@ -377,6 +393,9 @@ Sınır aşılınca `429` ve `too.many.requests` döner.
 | Belge | 5 | 1 / 2 sn |
 | ETGB | 5 | 5 / 10 sn |
 | İptal | 5 | 2 / 1 sn |
+| Kurye talebi oluşturma | 5 | 5 / 10 sn |
+| Kurye talebi iptali | 5 | 5 / 10 sn |
+| Kurye taleplerini listeleme | 20 | 5 / 10 sn |
 
 ---
 
